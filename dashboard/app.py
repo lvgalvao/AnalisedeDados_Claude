@@ -6,6 +6,13 @@ são donas das suas próprias métricas e gráficos — ver design_system.md.
 """
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
+
 import streamlit as st
 
 from dashboard.data.cache import get_data, refresh_button
